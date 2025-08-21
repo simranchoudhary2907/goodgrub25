@@ -6,36 +6,36 @@ import Home from './pages/Home'
 import ActiveDonation from './pages/ActiveDonation'
 import Dashboard from './pages/Dashboard'
 import About from './pages/About'
+import Work from './pages/Work'
 import ProtectedRoute from './components/ProtectedRoute'
 import AddLocation from './pages/AddLocation'
 import FoodPost from './pages/FoodPost'
 import Profile from './pages/Profile'
+import ClaimFood from './pages/ClaimFood'
+import DonateFood from './pages/DonateFood'
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verify-otp" element={<VerifyOtp />} />
-        <Route path="/home" element={
-          <ProtectedRoute>
-            <Home />
-          </ProtectedRoute>
-        } />
         <Route path="/active-donation" element={
           <ProtectedRoute>
             <ActiveDonation />
           </ProtectedRoute>
         } />
-        <Route path="/dashboard" element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-        } />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/about" element={
           <ProtectedRoute>
             <About />
+          </ProtectedRoute>
+        } />
+        <Route path="/work" element={
+          <ProtectedRoute>
+            <Work />
           </ProtectedRoute>
         } />
         <Route path="/add-location" element={
@@ -53,6 +53,8 @@ function App() {
             <Profile />
           </ProtectedRoute>
         } />
+        <Route path="/claim-food" element={<ClaimFood />} />
+        <Route path="/donate-food" element={<DonateFood />} />
       </Routes>
     </>
   )

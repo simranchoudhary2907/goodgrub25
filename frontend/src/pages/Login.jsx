@@ -1,54 +1,103 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import API from "../api";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-  const [form, setForm] = useState({ email: "", password: "" });
-  const [msg, setMsg] = useState("");
   const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    email: "",
+    password: ""
+  });
 
-  const handleSubmit = async (e) => {
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      const res = await API.post("/login", form);
-      localStorage.setItem("token", res.data.access_token);
-      setMsg("");
-      navigate("/home"); // Redirect to home after login
-    } catch (err) {
-      setMsg(err.response?.data?.detail || "Error");
-    }
+    // Handle login logic here
+    console.log("Login attempt:", formData);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="max-w-md w-full bg-white p-8 rounded shadow">
-        <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div>
-            <label className="block mb-1 font-medium">Email</label>
-            <input
-              className="w-full border px-3 py-2 rounded"
-              placeholder="Email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-            />
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        <div className="bg-white rounded-lg shadow-lg p-8">
+          {/* Title and Instructions */}
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
+              Welcome Back!
+            </h2>
+            <p className="text-gray-600">
+              Sign in to your account to continue.
+            </p>
           </div>
-          <div>
-            <label className="block mb-1 font-medium">Password</label>
-            <input
-              className="w-full border px-3 py-2 rounded"
-              placeholder="Password"
-              type="password"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-            />
+
+          {/* Login Form */}
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Email Field */}
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                Email or Username
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="your@example.com"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              />
+            </div>
+
+            {/* Password Field */}
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                value={formData.password}
+                onChange={handleChange}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              />
+            </div>
+
+            {/* Sign In Button */}
+            <button
+              type="submit"
+              className="w-full bg-orange-600 text-white py-2 px-4 rounded-md hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 transition-colors"
+            >
+              Sign In
+            </button>
+          </form>
+
+          {/* Links */}
+          <div className="mt-6 text-center space-y-3">
+            <div>
+              <span className="text-gray-600">Forgot your password? </span>
+              <button className="text-orange-600 hover:text-orange-700 font-medium">
+                Forgot Password?
+              </button>
+            </div>
+            <div>
+              <span className="text-gray-600">Don't have an account? </span>
+              <button 
+                onClick={() => navigate("/register")}
+                className="text-blue-600 hover:text-blue-700 font-medium"
+              >
+                Sign Up Now
+              </button>
+            </div>
           </div>
-          <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Login</button>
-        </form>
-        {msg && <p className="mt-3 text-red-600 text-center">{msg}</p>}
-        <p className="mt-4 text-center text-sm">
-          Don't have an account? <Link to="/register" className="text-blue-600 hover:underline">Register</Link>
-        </p>
+        </div>
       </div>
     </div>
   );
